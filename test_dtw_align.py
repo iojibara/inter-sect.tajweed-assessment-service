@@ -73,7 +73,8 @@ if __name__ == "__main__":
     ref_y, ref_sr = preprocess("reference_husary.wav")
     student_y, student_sr = preprocess("student_demo.wav")
 
-    predicted = align_segments_to_target(ref_y, ref_sr, ref_segments, student_y, student_sr)
+    predicted, match_quality = align_segments_to_target(ref_y, ref_sr, ref_segments, student_y, student_sr)
+    print(f"match_quality (lower = more acoustically similar): {match_quality:.4f}\n")
 
     print(f"{'word':<8}{'true_start':>12}{'pred_start':>12}{'err_ms':>10}   {'true_end':>10}{'pred_end':>10}{'err_ms':>10}")
     for i, (seg, (true_s, true_e)) in enumerate(zip(predicted, student_true_boundaries)):
