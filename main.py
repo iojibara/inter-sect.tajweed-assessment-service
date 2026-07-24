@@ -32,6 +32,7 @@ import os
 import tempfile
 from pathlib import Path
 
+from starlette.concurrency import run_in_threadpool
 import httpx
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -129,7 +130,7 @@ async def assess_endpoint(
         tmp.write(await audio.read())
         student_path = tmp.name
 
-    try:
+   try:
         result = assess(str(reference_audio_path), str(spec_path), student_path)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Assessment failed: {e}")
