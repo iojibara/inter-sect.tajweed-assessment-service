@@ -130,8 +130,8 @@ async def assess_endpoint(
         tmp.write(await audio.read())
         student_path = tmp.name
 
-   try:
-        result = assess(str(reference_audio_path), str(spec_path), student_path)
+      try:
+        result = await run_in_threadpool(assess, str(reference_audio_path), str(spec_path), student_path)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Assessment failed: {e}")
     finally:
