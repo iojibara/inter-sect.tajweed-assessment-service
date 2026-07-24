@@ -33,7 +33,7 @@ import sys
 from preprocessing import preprocess
 from alignment import Segment
 from dtw_align import align_segments_to_target
-from rules.madd import estimate_baseline_count_duration, check_madd
+from rules.madd import estimate_tempo_ratio, check_madd
 from rules.qalqalah import check_qalqalah
 from scoring import RuleScore, RecitationReport
 
@@ -66,12 +66,18 @@ def assess(reference_audio_path: str, spec_path: str, student_audio_path: str) -
     # independently-segmented recordings).
     spec_segments = spec["segments"]
 
-    baseline_segments = [
+    # Tempo calibration: compare the student's OWN baseline (non-madd)
+    # pacing directly against Al-Hussary's baseline pacing for the same
+    # words, in this same ayah. See rules/madd.py's module docstring for
+    # why this (rather than trying to derive an abstract "seconds per
+    # count") is the right way to calibrate elongation duration.
+    student_baseline_segments = [
         seg for seg, sp in zip(student_segments, spec_segments) if sp["rule"] == "baseline"
     ]
-    baseline_duration = (
-        estimate_baseline_count_duration(baseline_segments) if baseline_segments else 0.15
-    )
+    husary_baseline_segments = [
+        ref_seg for ref_seg, sp in zip(ref_segments, spec_segments) if sp["rule"] == "baseline"
+    ]
+    tempo_ratio = estimate_tempo_ratio(student_baseline_segments, husary_baseline_segments)
 
     rule_scores = []
     husary_timing_comparison = []
@@ -88,10 +94,14 @@ def assess(reference_audio_path: str, spec_path: str, student_audio_path: str) -
             rule_scores.append(RuleScore("baseline", seg.label, 100.0, "reference", {}))
 
         elif rule == "madd":
-            result = check_madd(seg, expected_counts=sp["expected_counts"], baseline_count_duration=baseline_duration)
+            result = check_madd(
+                seg, expected_counts=sp["expected_counts"],
+                reference_segment=ref_seg, tempo_ratio=tempo_ratio,
+            )
             rule_scores.append(RuleScore(
                 "madd", seg.label, result.score, result.verdict,
-                {"expected_counts": result.expected_counts, "measured_counts": result.measured_counts},
+                {"expected_counts": result.expected_counts, "measured_counts": result.measured_counts,
+                 "husary_duration_sec": round(ref_seg.duration, 3), "tempo_ratio": round(tempo_ratio, 3)},
             ))
 
         elif rule == "qalqalah":
