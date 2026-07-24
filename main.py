@@ -129,7 +129,6 @@ async def assess_endpoint(
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(await audio.read())
         student_path = tmp.name
-
       try:
         result = await run_in_threadpool(assess, str(reference_audio_path), str(spec_path), student_path)
     except Exception as e:
