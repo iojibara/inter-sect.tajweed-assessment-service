@@ -1,0 +1,18 @@
+{
+  "surah": 89,
+  "ayah": 30,
+  "segments": [
+    {
+      "label": "word_0_1",
+      "rule": "qalqalah",
+      "start_ms": 30,
+      "end_ms": 1980
+    },
+    {
+      "label": "word_1_2",
+      "rule": "baseline",
+      "start_ms": 1990,
+      "end_ms": 4220
+    }
+  ]
+}

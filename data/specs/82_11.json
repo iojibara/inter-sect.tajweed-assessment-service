@@ -1,0 +1,19 @@
+{
+  "surah": 82,
+  "ayah": 11,
+  "segments": [
+    {
+      "label": "word_0_1",
+      "rule": "baseline",
+      "start_ms": 400,
+      "end_ms": 2330
+    },
+    {
+      "label": "word_1_2",
+      "rule": "madd",
+      "expected_counts": 4,
+      "start_ms": 2340,
+      "end_ms": 5170
+    }
+  ]
+}

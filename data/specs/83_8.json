@@ -1,0 +1,33 @@
+{
+  "surah": 83,
+  "ayah": 8,
+  "segments": [
+    {
+      "label": "word_0_1",
+      "rule": "madd",
+      "expected_counts": 4,
+      "start_ms": 370,
+      "end_ms": 630
+    },
+    {
+      "label": "word_1_2",
+      "rule": "madd",
+      "expected_counts": 2,
+      "start_ms": 640,
+      "end_ms": 4180
+    },
+    {
+      "label": "word_2_3",
+      "rule": "baseline",
+      "start_ms": 4190,
+      "end_ms": 4950
+    },
+    {
+      "label": "word_3_4",
+      "rule": "madd",
+      "expected_counts": 4,
+      "start_ms": 4960,
+      "end_ms": 7500
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "surah": 78,
+  "ayah": 12,
+  "segments": [
+    {
+      "label": "word_0_1",
+      "rule": "baseline",
+      "start_ms": 310,
+      "end_ms": 2290
+    },
+    {
+      "label": "word_1_2",
+      "rule": "baseline",
+      "start_ms": 2300,
+      "end_ms": 4060
+    },
+    {
+      "label": "word_2_3",
+      "rule": "qalqalah",
+      "start_ms": 4070,
+      "end_ms": 5790
+    },
+    {
+      "label": "word_3_4",
+      "rule": "baseline",
+      "start_ms": 5800,
+      "end_ms": 7580
+    }
+  ]
+}

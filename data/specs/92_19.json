@@ -1,0 +1,42 @@
+{
+  "surah": 92,
+  "ayah": 19,
+  "segments": [
+    {
+      "label": "word_0_1",
+      "rule": "baseline",
+      "start_ms": 800,
+      "end_ms": 1680
+    },
+    {
+      "label": "word_1_2",
+      "rule": "baseline",
+      "start_ms": 1690,
+      "end_ms": 3150
+    },
+    {
+      "label": "word_2_3",
+      "rule": "baseline",
+      "start_ms": 3160,
+      "end_ms": 5480
+    },
+    {
+      "label": "word_3_4",
+      "rule": "baseline",
+      "start_ms": 5490,
+      "end_ms": 6480
+    },
+    {
+      "label": "word_4_5",
+      "rule": "baseline",
+      "start_ms": 6490,
+      "end_ms": 8640
+    },
+    {
+      "label": "word_5_6",
+      "rule": "qalqalah",
+      "start_ms": 8650,
+      "end_ms": 10350
+    }
+  ]
+}

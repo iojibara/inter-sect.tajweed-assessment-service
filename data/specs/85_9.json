@@ -1,0 +1,69 @@
+{
+  "surah": 85,
+  "ayah": 9,
+  "segments": [
+    {
+      "label": "word_0_1",
+      "rule": "madd",
+      "expected_counts": 2,
+      "start_ms": 200,
+      "end_ms": 1700
+    },
+    {
+      "label": "word_1_2",
+      "rule": "baseline",
+      "start_ms": 1710,
+      "end_ms": 2820
+    },
+    {
+      "label": "word_2_3",
+      "rule": "baseline",
+      "start_ms": 2830,
+      "end_ms": 3800
+    },
+    {
+      "label": "word_3_4",
+      "rule": "madd",
+      "expected_counts": 2,
+      "start_ms": 3810,
+      "end_ms": 6530
+    },
+    {
+      "label": "word_4_5",
+      "rule": "baseline",
+      "start_ms": 6540,
+      "end_ms": 8650
+    },
+    {
+      "label": "word_5_6",
+      "rule": "baseline",
+      "start_ms": 9850,
+      "end_ms": 11330
+    },
+    {
+      "label": "word_6_7",
+      "rule": "baseline",
+      "start_ms": 11340,
+      "end_ms": 12460
+    },
+    {
+      "label": "word_7_8",
+      "rule": "baseline",
+      "start_ms": 12470,
+      "end_ms": 13500
+    },
+    {
+      "label": "word_8_9",
+      "rule": "baseline",
+      "start_ms": 13510,
+      "end_ms": 15620
+    },
+    {
+      "label": "word_9_10",
+      "rule": "madd",
+      "expected_counts": 4,
+      "start_ms": 15630,
+      "end_ms": 18020
+    }
+  ]
+}
